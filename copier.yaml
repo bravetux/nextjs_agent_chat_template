@@ -1,0 +1,45 @@
+package_name:
+    type: str
+    placeholder: my-agent-chat
+    help: Name of the Next.js project (kebab-case).
+
+project_slug:
+    type: str
+    default: "{{ package_name.lower().replace(' ', '-').replace('_','-') }}"
+    when: false
+
+project_description:
+    type: str
+    help: Description of the project.
+    default: "A Next.js chat UI for an LLM agent service."
+
+github_username:
+    type: str
+    help: GitHub username or organization name.
+
+agent_api_url:
+    type: str
+    help: Default base URL of the agent service the chat UI talks to.
+    default: "http://localhost:8000"
+
+agent_api_path:
+    type: str
+    help: Path on the agent service that returns a Vercel AI SDK Data Stream.
+    default: "/chat/stream"
+
+_subdirectory: nextjs-template
+_templates_suffix: ""
+
+_message_after_copy: |
+    Project "{{ project_slug }}" created.
+
+    Next steps:
+        cd {{ project_slug }}
+        cp .env.example .env.local           # NEXT_PUBLIC_AGENT_URL is preset
+        npm install
+        npm run dev                          # http://localhost:3000
+
+    Make sure your agent service is running at {{ agent_api_url }}{{ agent_api_path }}
+    (e.g. from python_fastapi_agent_service_template).
+
+_min_copier_version: "9.0.0"
